@@ -1,2 +1,6 @@
-# High-risk paths beyond karkhana's defaults: checks and config whose mistakes reach production quietly
+# High-risk paths beyond karkhana's defaults: checks, secrets and config whose mistakes reach production quietly
 com.ahmedavais.toolkit.sdPlugin/manifest.json
+src/infrastructure/keychain.ts
+src/claude/rate-limit/claude-credentials.ts
+src/claude/rate-limit/rate-limit-client.ts
+hooks/claude/**
