@@ -39,9 +39,9 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
   and How to revert sections. The ruleset requires the body check and every review thread resolved, so a finding
   blocks the merge until it is fixed or resolved with a reason. All shared from
   [karkhana](https://github.com/ahmedavais/karkhana)
-- Fast checks: `npm run check:fast` runs ESLint and the unit tests in seconds. Ahmed's global Claude Code Stop hook runs
-  it when Claude stops on a branch that differs from main, and blocks the stop once with the failing output. Run it
-  before saying a change is done
+- Fast checks: `npm run check:fast` runs the type check, ESLint and the unit tests in seconds. Ahmed's global Claude
+  Code Stop hook runs it when Claude stops on a branch that differs from main, and blocks the stop once with the failing
+  output. It is the quick check while working; the CI checks above stay the ones to run before calling a change done
 
 ## Conventions
 

@@ -6,7 +6,7 @@
 		"build": "rollup -c",
 		"watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.ahmedavais.toolkit\"",
 		"test": "tsx --test 'src/**/*.test.ts' 'hooks/**/*.test.mjs'",
-		"check:fast": "npm run lint && npm test",
+		"check:fast": "tsc --noEmit && npm run lint && npm test",
 		"lint": "eslint ."
 	},
 	"type": "module",
