@@ -21,7 +21,8 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
 - Dependency updates: `renovate.json` follows the shared Renovate policy in
   [karkhana](https://github.com/ahmedavais/karkhana). Patch and minor updates arrive as one pull request on Mondays and
   merge themselves once every check passes and no review finding is open. The lock file refresh, which also moves the
-  karkhana pin, and any major arrive the same day and stay open, assigned to Ahmed. When CI fails on one, the
+  karkhana pin, merges itself the same way, since npm holds it to the 14 days (karkhana#55). Any major arrives the
+  same day and stays open, assigned to Ahmed. When CI fails on one, the
   `failed-update-alarm` job in `.github/workflows/ci.yml` assigns it to Ahmed; its `needs` lists every other pull
   request job, so add a new job there too. The `downgrade-guard` job fails a Renovate pull request that lowers a direct
   dependency's locked version. Once a day, `.github/workflows/watch-stalled-updates.yml`, shared from karkhana, assigns
