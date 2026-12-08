@@ -12,6 +12,9 @@ jobs:
   downgrade-guard:
     uses: ahmedavais/karkhana/.github/workflows/downgrade-guard.yml@main
 
+  fresh-release-guard:
+    uses: ahmedavais/karkhana/.github/workflows/fresh-release-guard.yml@main
+
   verify:
     runs-on: macos-latest
     steps:
@@ -35,7 +38,7 @@ jobs:
     uses: ahmedavais/karkhana/.github/workflows/risk-tier.yml@main
 
   failed-update-alarm:
-    needs: [duplication, downgrade-guard, verify, risk-tier]
+    needs: [duplication, downgrade-guard, fresh-release-guard, verify, risk-tier]
     if: failure()
     permissions:
       pull-requests: write
