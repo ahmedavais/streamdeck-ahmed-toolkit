@@ -22,15 +22,17 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
   [karkhana](https://github.com/ahmedavais/karkhana). Patch and minor updates arrive as one pull request on Mondays and
   merge themselves once every check passes and no review finding is open. The lock file refresh merges itself the same
   way (karkhana#55): npm holds its registry packages to the 14 days, while the karkhana pin, a git dependency, moves to
-  karkhana's main the same day. Any major arrives the same day and stays open, assigned to Ahmed. When CI fails on any
-  Renovate pull request, the `failed-update-alarm` job in `.github/workflows/ci.yml` assigns it to Ahmed; its `needs`
-  lists every other pull request job, so add a new job there too. The `downgrade-guard` job fails a Renovate pull
-  request that lowers a direct dependency's locked version. Once a day, `.github/workflows/watch-stalled-updates.yml`,
-  shared from karkhana, assigns Ahmed any Renovate pull request still open and unassigned three days after it opened,
-  with a comment naming the checks holding it. The adversarial review skips a Renovate pull request only when it changes
-  nothing but dependency manifests and lock files. `renovate.json` holds TypeScript below 6.1, the newest
-  typescript-eslint supports; lift the cap once typescript-eslint supports TypeScript 7. It also holds CI's Node and
-  `@types/node` at 24, the Node the plugin runs on (`Nodejs.Version` in the manifest); move all three together.
+  karkhana's main the same day. Until karkhana's fresh-release guard lands, a refresh in the 14 days after a direct
+  security fix can take younger transitive releases, because Renovate then retries without `--before`. Any major arrives
+  the same day and stays open, assigned to Ahmed. When CI fails on any Renovate pull request, the `failed-update-alarm`
+  job in `.github/workflows/ci.yml` assigns it to Ahmed; its `needs` lists every other pull request job, so add a new
+  job there too. The `downgrade-guard` job fails a Renovate pull request that lowers a direct dependency's locked
+  version. Once a day, `.github/workflows/watch-stalled-updates.yml`, shared from karkhana, assigns Ahmed any Renovate
+  pull request still open and unassigned three days after it opened, with a comment naming the checks holding it. The
+  adversarial review skips a Renovate pull request only when it changes nothing but dependency manifests and lock files.
+  `renovate.json` holds TypeScript below 6.1, the newest typescript-eslint supports; lift the cap once typescript-eslint
+  supports TypeScript 7. It also holds CI's Node and `@types/node` at 24, the Node the plugin runs on (`Nodejs.Version`
+  in the manifest); move all three together.
 - Adversarial review: `.github/workflows/adversarial-review.yml` has Claude Code review every pull request with the
   shared workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). It comments, and an open finding
   blocks the merge. The reviewer takes this repo's checks and conventions from this file, so keep them current here.
