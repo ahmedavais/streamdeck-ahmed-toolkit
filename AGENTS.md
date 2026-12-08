@@ -39,6 +39,13 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
   and How to revert sections. The ruleset requires the body check and every review thread resolved, so a finding
   blocks the merge until it is fixed or resolved with a reason. All shared from
   [karkhana](https://github.com/ahmedavais/karkhana)
+- Habit Hooks: `.habit-hooks/config.toml` opts this repo into Ahmed's global Claude Code Stop hook. When Claude stops,
+  it checks what the branch changed for structural smells and hands Claude a coaching guide for each. The limits come
+  from `eslint.config.js`; knip, configured in `knip.json` with the three Claude Code hooks as entry points beside
+  `src/plugin.ts`, finds unused exports and dependencies. It needs `npm ci`, since knip and ts-morph are dev
+  dependencies. Main was clean when it was adopted (2026-12-08). The config routes karkhana's two test-file length
+  rules: a long `test` gets the usual oversized-function guide, and a long `describe` gets karkhana's module guide
+  through the symlink in `.habit-hooks/generic/guides/`
 - Fast checks: `npm run check:fast` runs the type check, ESLint and the unit tests in seconds. Ahmed's global Claude
   Code Stop hook runs it when Claude stops on a branch that differs from main, and blocks the stop once with the failing
   output. It is the quick check while working; the CI checks above stay the ones to run before calling a change done

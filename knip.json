@@ -1,0 +1,4 @@
+{
+  "entry": ["hooks/claude/{session-end,turn-ended,turn-started}.mjs!"],
+  "ignoreDependencies": ["ts-morph"]
+}

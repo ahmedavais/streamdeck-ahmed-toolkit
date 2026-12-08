@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import type { ServerStatus } from "./server-status";
 
-export const CONNECTED_SERVERS_FILE = path.join(os.homedir(), ".streamdeck-ahmed-toolkit", "connected-servers.json");
+const CONNECTED_SERVERS_FILE = path.join(os.homedir(), ".streamdeck-ahmed-toolkit", "connected-servers.json");
 
 export function readConnectedServers(file = CONNECTED_SERVERS_FILE): Set<string> {
 	try {
