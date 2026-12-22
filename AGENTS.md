@@ -33,7 +33,7 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
   review skips a Renovate pull request only when it changes nothing but dependency manifests and lock files.
   `renovate.json` holds TypeScript below 6.1, the newest typescript-eslint supports; lift the cap once typescript-eslint
   supports TypeScript 7. It also holds CI's Node and `@types/node` at 24, the Node the plugin runs on (`Nodejs.Version`
-  in the manifest); move all three together.
+  in the manifest), like the `tsconfig.json` base; move all four together.
 - Adversarial review: `.github/workflows/adversarial-review.yml` has Claude Code review every pull request with the
   shared workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). It comments, and an open finding
   blocks the merge. The reviewer takes this repo's checks and conventions from this file, so keep them current here.
