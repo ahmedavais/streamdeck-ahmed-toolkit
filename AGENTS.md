@@ -44,8 +44,9 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
   blocks the merge until it is fixed or resolved with a reason. All shared from
   [karkhana](https://github.com/ahmedavais/karkhana)
 - When the review runs: on a pull request that isn't a draft, when it opens or becomes ready for review, and when the
-  `review-requested` label is added. A later push isn't reviewed. After pushing more than a trivial fix, remove the
-  label if it's there and add it again, and wait for that review before merging.
+  `review-requested` label is added. Renovate's pull requests are also reviewed on every push, because they merge
+  themselves. Any other later push isn't reviewed. After pushing more than a trivial fix, or any change to a high-risk
+  path (see Review by risk), remove the label if it's there and add it again, and wait for that review before merging.
 - Habit Hooks: `.habit-hooks/config.toml` opts this repo into Ahmed's global Claude Code Stop hook. When Claude stops,
   it checks what the branch changed for structural smells and hands Claude a coaching guide for each. The limits come
   from `eslint.config.js`; knip, configured in `knip.json` with the three Claude Code hooks as entry points beside
