@@ -49,8 +49,9 @@ A Stream Deck plugin for macOS whose keys show live Claude Code status: usage, t
   merge. On any other pull request a later push isn't reviewed: after pushing more than a trivial fix, or any change to
   a high-risk path (see Review by risk), remove the label if it's there and add it again, and wait for that review
   before merging. Never merge one before a review has finished and posted its `Adversarial review:` summary. If you push
-  while the review is running or after it failed, the new commit shows the review as skipped and its checks look green:
-  wait for the running review, or ask again after a failed one.
+  while the review is running or after it failed, the new commit shows the review as skipped and its checks look green.
+  A running review covers only the commit it started on, so wait for it only after a trivial push, and otherwise ask
+  again. After a failed one, always ask again.
 - Habit Hooks: `.habit-hooks/config.toml` opts this repo into Ahmed's global Claude Code Stop hook. When Claude stops,
   it checks what the branch changed for structural smells and hands Claude a coaching guide for each. The limits come
   from `eslint.config.js`; knip, configured in `knip.json` with the three Claude Code hooks as entry points beside
